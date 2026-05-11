@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Velocity Sport Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0f172a;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:100%;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      padding:22px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(15,23,42,0.6);
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:800;
+      color:#38bdf8;
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    .nav-links a{
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:140px 7% 80px;
+      gap:60px;
+      background:
+      linear-gradient(rgba(15,23,42,0.7),rgba(15,23,42,0.8)),
+      url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1400&auto=format&fit=crop') center/cover;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h1{
+      font-size:75px;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .hero-text span{
+      color:#38bdf8;
+    }
+
+    .hero-text p{
+      color:#cbd5e1;
+      line-height:1.9;
+      max-width:650px;
+      margin-bottom:35px;
+      font-size:15px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      cursor:pointer;
+      font-weight:600;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    .primary-btn{
+      background:#38bdf8;
+      color:#0f172a;
+    }
+
+    .primary-btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 30px rgba(56,189,248,0.4);
+    }
+
+    .secondary-btn{
+      background:transparent;
+      border:2px solid #38bdf8;
+      color:#38bdf8;
+    }
+
+    .secondary-btn:hover{
+      background:#38bdf8;
+      color:#0f172a;
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:520px;
+      border-radius:30px;
+      box-shadow:0 25px 50px rgba(0,0,0,0.5);
+    }
+
+    /* STATS */
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      padding:70px 7%;
+      background:#111827;
+    }
+
+    .stat-box{
+      background:#1e293b;
+      padding:35px;
+      border-radius:25px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .stat-box:hover{
+      transform:translateY(-8px);
+    }
+
+    .stat-box h2{
+      font-size:45px;
+      color:#38bdf8;
+      margin-bottom:10px;
+    }
+
+    .stat-box p{
+      color:#cbd5e1;
+    }
+
+    /* SECTION */
+
+    .section-title{
+      text-align:center;
+      padding:90px 20px 60px;
+    }
+
+    .section-title h2{
+      font-size:50px;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#94a3b8;
+      font-size:15px;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+      padding:0 7% 100px;
+    }
+
+    .card{
+      background:#1e293b;
+      border-radius:25px;
+      overflow:hidden;
+      transition:0.4s;
+      position:relative;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .card img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      font-size:24px;
+      margin-bottom:10px;
+    }
+
+    .card-content p{
+      color:#cbd5e1;
+      line-height:1.7;
+      margin-bottom:20px;
+      font-size:14px;
+    }
+
+    .price{
+      font-size:22px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    /* BANNER */
+
+    .banner{
+      margin:0 7% 100px;
+      background:
+      linear-gradient(rgba(15,23,42,0.7),rgba(15,23,42,0.7)),
+      url('https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1400&auto=format&fit=crop') center/cover;
+      border-radius:35px;
+      padding:90px 60px;
+      text-align:center;
+    }
+
+    .banner h1{
+      font-size:65px;
+      margin-bottom:20px;
+    }
+
+    .banner p{
+      max-width:700px;
+      margin:auto;
+      color:#e2e8f0;
+      line-height:1.9;
+      margin-bottom:35px;
+    }
+
+    /* COLLECTIONS */
+
+    .collections{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+      padding:0 7% 100px;
+    }
+
+    .collection-box{
+      position:relative;
+      overflow:hidden;
+      border-radius:25px;
+      height:420px;
+    }
+
+    .collection-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .collection-box:hover img{
+      transform:scale(1.1);
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding:35px;
+    }
+
+    .overlay h3{
+      font-size:38px;
+      margin-bottom:15px;
+    }
+
+    .overlay button{
+      width:fit-content;
+      padding:12px 28px;
+      border:none;
+      border-radius:30px;
+      background:#38bdf8;
+      color:#0f172a;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* NEWSLETTER */
+
+    .newsletter{
+      padding:100px 7%;
+      text-align:center;
+      background:#111827;
+    }
+
+    .newsletter h2{
+      font-size:50px;
+      margin-bottom:15px;
+    }
+
+    .newsletter p{
+      color:#cbd5e1;
+      margin-bottom:35px;
+    }
+
+    .newsletter form{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .newsletter input{
+      width:340px;
+      padding:18px 25px;
+      border:none;
+      border-radius:50px;
+      outline:none;
+      font-size:15px;
+    }
+
+    .newsletter button{
+      padding:18px 35px;
+      border:none;
+      border-radius:50px;
+      background:#38bdf8;
+      color:#0f172a;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#020617;
+      padding:80px 7% 40px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:40px;
+    }
+
+    .footer-grid h3{
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    .footer-grid p,
+    .footer-grid li{
+      color:#94a3b8;
+      line-height:1.8;
+      list-style:none;
+      margin-bottom:10px;
+      font-size:14px;
+    }
+
+    .bottom-footer{
+      border-top:1px solid #1e293b;
+      margin-top:50px;
+      padding-top:25px;
+      text-align:center;
+      color:#64748b;
+      font-size:14px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:55px;
+      }
+
+      .hero-text p{
+        margin:auto auto 35px;
+      }
+
+      .hero-buttons{
+        justify-content:center;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .banner h1{
+        font-size:45px;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      .section-title h2,
+      .newsletter h2{
+        font-size:38px;
+      }
+
+      .banner{
+        padding:70px 25px;
+      }
+
+      .banner h1{
+        font-size:38px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">Velocity</div>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Training</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Upgrade Your <span>Sport Lifestyle</span>
+      </h1>
+
+      <p>
+        Temukan perlengkapan olahraga premium untuk gym,
+        running, football, dan fitness dengan desain modern
+        dan kualitas terbaik.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn primary-btn">Shop Now</button>
+        <button class="btn secondary-btn">Explore</button>
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+      <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <div class="stat-box">
+      <h2>10K+</h2>
+      <p>Happy Customers</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>500+</h2>
+      <p>Sport Products</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>24/7</h2>
+      <p>Customer Support</p>
+    </div>
+
+    <div class="stat-box">
+      <h2>99%</h2>
+      <p>Positive Reviews</p>
+    </div>
+
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <div class="section-title">
+
+    <h2>Popular Products</h2>
+
+    <p>
+      Produk olahraga modern dengan kualitas premium.
+    </p>
+
+  </div>
+
+  <section class="products">
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <h3>Dumbbell Set</h3>
+
+        <p>
+          Cocok untuk latihan kekuatan dan fitness harian.
+        </p>
+
+        <div class="price">$120</div>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <h3>Running Shoes</h3>
+
+        <p>
+          Sepatu ringan dan nyaman untuk olahraga lari.
+        </p>
+
+        <div class="price">$95</div>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <h3>puss up</h3>
+
+        <p>
+          Ideal untuk home workout dan stretching.
+        </p>
+
+        <div class="price">$55</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BANNER -->
+
+  <section class="banner">
+
+    <h1>Train Hard Stay Strong</h1>
+
+    <p>
+      Lengkapi kebutuhan olahraga dengan alat fitness
+      modern dan stylish untuk meningkatkan performa
+      harianmu.
+    </p>
+
+    <button class="btn primary-btn">
+      Buy Now
+    </button>
+
+  </section>
+
+  <!-- COLLECTIONS -->
+
+  <div class="section-title">
+
+    <h2>Sport Collections</h2>
+
+    <p>
+      Pilih kategori olahraga favoritmu.
+    </p>
+
+  </div>
+
+  <section class="collections">
+
+    <div class="collection-box">
+
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="overlay">
+
+        <h3>Gym</h3>
+
+        <button>Discover</button>
+
+      </div>
+
+    </div>
+
+    <div class="collection-box">
+
+      <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="overlay">
+
+        <h3>Football</h3>
+
+        <button>Discover</button>
+
+      </div>
+
+    </div>
+
+    <div class="collection-box">
+      
+      <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="overlay">
+
+        <h3>Running</h3>
+
+        <button>Discover</button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- NEWSLETTER -->
+
+  <section class="newsletter">
+
+    <h2>Join Our Community</h2>
+
+    <p>
+      Dapatkan promo dan update produk terbaru setiap minggu.
+    </p>
+
+    <form>
+
+      <input type="email" placeholder="Your Email">
+
+      <button type="submit">
+        Subscribe
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-grid">
+
+      <div>
+
+        <h3>Velocity Sport</h3>
+
+        <p>
+          Toko perlengkapan olahraga modern dengan kualitas
+          premium untuk gaya hidup aktif.
+        </p>
+
+      </div>
+
+      <div>
+
+        <h3>Products</h3>
+
+        <ul>
+          <li>Gym Equipment</li>
+          <li>Running Shoes</li>
+          <li>Football Gear</li>
+          <li>Fitness Tools</li>
+        </ul>
+
+      </div>
+
+      <div>
+
+        <h3>Support</h3>
+
+        <ul>
+          <li>FAQ</li>
+          <li>Shipping</li>
+          <li>Returns</li>
+          <li>Contact</li>
+        </ul>
+
+      </div>
+
+      <div>
+
+        <h3>Social Media</h3>
+
+        <ul>
+          <li>Instagram</li>
+          <li>TikTok</li>
+          <li>YouTube</li>
+          <li>Facebook</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+    <div class="bottom-footer">
+
+      © 2026 Velocity Sport — All Rights Reserved
+
+    </div>
+
+  </footer>
+
+</div>
+
+</body>
+</html>
